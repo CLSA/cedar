@@ -39,7 +39,7 @@ export class CN_list_participant extends base_list_class {
   _create_footer_element() {
     const footer_el = super._create_footer_element();
 
-    if ("participant" == CN_session.get_leaf_model().get_name()) {
+    if ("participant" == CN_session.get_leaf_name()) {
       const update_sound_files_btn_el = this.constructor.html(`
         <button
           type="button"

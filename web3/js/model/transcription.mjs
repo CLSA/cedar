@@ -122,12 +122,10 @@ export class CN_model_transcription extends CN_base_model {
       null
     );
     if ("typist" == CN_session.get("role", "name")) {
-      const leaf_model = CN_session.get_leaf_model();
       return (
         super.allow_add() &&
-        null != leaf_model &&
-        "transcription" == leaf_model.get_name() &&
-        "list" == leaf_model.get_action_name() &&
+        "transcription" == CN_session.get_leaf_name() &&
+        "list" == CN_session.get_leaf_action_name() &&
         null != records &&
         CN_session.get("setting", "max_working_transcriptions") > records
       );
@@ -445,11 +443,9 @@ export class CN_list_transcription extends CN_action_list {
   _create_footer_element() {
     const footer_el = super._create_footer_element();
     const btn_group_el = footer_el.querySelector("div.btn-group");
-    const leaf_model = CN_session.get_leaf_model();
 
     if (
-      leaf_model &&
-      "transcription" == leaf_model.get_name() &&
+      "transcription" == CN_session.get_leaf_name() &&
       this.get_model().get_module().action_allowed("multiedit")
     ) {
       const multiedit_btn_el = this.constructor.html(
@@ -461,7 +457,7 @@ export class CN_list_transcription extends CN_action_list {
       btn_group_el.append(multiedit_btn_el);
     }
 
-    if (2 < CN_session.get("role", "tier") && "transcription" == CN_session.get_leaf_model().get_name()) {
+    if (2 < CN_session.get("role", "tier") && "transcription" == CN_session.get_leaf_name()) {
       const rescore_btn_el = this.constructor.html(
         '<button name="rescore" type="button" class="btn btn-light btn-outline-primary">Rescore All</button>'
       );
