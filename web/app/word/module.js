@@ -228,11 +228,7 @@ cenozoApp.defineModule({
                       " test entries using this word will be re-assigned to the last user that " +
                       "it was assigned to.  Please provide a note that will be added to these test-entries:",
                     text:
-                      "The " +
-                      this.record.language +
-                      ' word "' +
-                      this.record.word +
-                      '" which is used by ' +
+                      'The word "' + this.record.word + '" which is used by ' +
                       "this test-entry has been marked as invalid. Please replace this word with another " +
                       "valid word and re-submit.",
                     minLength: 10,

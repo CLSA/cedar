@@ -198,7 +198,6 @@ export class CN_test_base_rank_data extends CN_test_base_data {
         this.constructor.set_disabled(entry.entry_btn_el, this.get_disabled());
         entry.entry_btn_el.addEventListener("click", async () => {
           await CN_api.delete(`${this.get_api_path()}/${entry.id}`);
-          if (entry.remove_tooltip) entry.remove_tooltip.dispose();
           await this.run();
         });
         button_div_el.append(entry.entry_btn_el);

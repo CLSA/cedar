@@ -237,10 +237,34 @@ export class CN_view_word extends CN_action_view {
     const data = { correct_word: null, note: null };
 
     if ("misspelled" == prop_name) {
-      const typeahead = CN_model_word.get_typeahead([
-        { column: "word.language_id", operator: "=", value: language_id }
-      ]);
-      data.correct_word = await CN_modal_input.create_and_open({
+      const typeahead = {
+        ...CN_model_word.get_typeahead({
+          modifier: {
+            where: { column: "word.language_id", operator: "=", value: language_id },
+          },
+        }),
+        ...{
+          allow_new: true,
+          on_select: async (form_input, item) => {
+            if (null == item.value) return;
+
+            // update the form input if a word was selected
+            if (item.word) {
+              await form_input.set_value(`${item.word} [${item.code}]`);
+              form_input.commit_value();
+            } else {
+              form_input.undo_value();
+              await form_input.set_value(item.value, item.value);
+            }
+
+            if (form_input.has_config("on_change")) {
+              form_input.get_config("on_change")(form_input, await form_input.validate());
+            }
+          },
+        },
+      };
+
+      const modal = new CN_modal_input({
         title: "Select Correct Word",
         message: `
           Please select the correct spelling for this word.<br/><br/>
@@ -252,15 +276,16 @@ export class CN_view_word extends CN_action_view {
           typeahead: typeahead,
         },
       });
+      const response = await modal.open();
 
-      if (undefined === data.correct_word) {
+      if (undefined === response) {
         if (run) await this.run();
         else this.get_property(prop_name).form_input.undo_value();
         return; // the update has been cancelled, do not proceed
       }
 
-      // if a word was selected then convert typeahead from value to key
-      if (data.correct_word) data.correct_word = typeahead.list.find(w => w.value = data.correct_word).key;
+      // if a word was selected then convert word ID to word (text)
+      data.correct_word = CN_common.is_integer(response) ? { id: response } : response;
     }
 
     // determine which test entries will be affected by this change
@@ -280,10 +305,9 @@ export class CN_view_word extends CN_action_view {
       `,
       input: {
         type: "text",
-        value: `
-          The ${language} word "${word}" which is used by this test-entry has been marked as invalid.
-          Please replace this word with another valid word and re-submit.
-        `,
+        get_default: () => 
+          `The word "${word}" which is used by this test-entry has been marked as invalid.\n` +
+          `Please replace this word with another valid word and re-submit.`,
       },
     });
 
