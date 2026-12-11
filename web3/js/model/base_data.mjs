@@ -3,7 +3,7 @@ const { CN_base_action } = await import(`${CENOZO_URL}/js/action/base_action.mjs
 const { CN_base_model } = await import(`${CENOZO_URL}/js/model/base_model.mjs`);
 const { CN_common } = await import(`${CENOZO_URL}/js/common.mjs`);
 const { CN_element_label } = await import(`${CENOZO_URL}/js/element/label.mjs`);
-const { CN_input_audio_url } = await import(`${CENOZO_URL}/js/input/audio_url.mjs`);
+const { CN_input_audio } = await import(`${CENOZO_URL}/js/input/audio.mjs`);
 const { CN_input_boolean } = await import(`${CENOZO_URL}/js/input/boolean.mjs`);
 const { CN_input_enum } = await import(`${CENOZO_URL}/js/input/enum.mjs`);
 const { CN_input_string } = await import(`${CENOZO_URL}/js/input/string.mjs`);
@@ -150,7 +150,7 @@ export class CN_test_base_data extends CN_base_action {
     }
 
     this.#sound_file_list.forEach(sound_file => {
-      if (sound_file.form_input) sound_file.form_input.set_disabled(disabled);
+      if (sound_file.form_input) sound_file.form_input.set_disabled(true);
       if (sound_file.identifying_form_input) sound_file.identifying_form_input.set_disabled(disabled);
     });
   }
@@ -325,7 +325,7 @@ export class CN_test_base_data extends CN_base_action {
             value: CN_common.uc_words(sound_file.name),
             class: `col-sm-3 rounded border-primary ${sound_file.active ? "border" : ""}`,
           });
-          sound_file.form_input = new CN_input_audio_url(row_el, {
+          sound_file.form_input = new CN_input_audio(row_el, {
             id: `sound_file_${sound_file.id}`,
             class: "col-sm-9",
             get_default: () => sound_file.url,

@@ -25,7 +25,7 @@ export class CN_model_sound_file extends CN_base_model {
           type: "boolean",
           help: "Whether the sound file has identifying details about the participant.",
         },
-        url: { meta: {}, title: "Recording", type: "audio_url" },
+        url: { meta: {}, title: "Recording", type: "audio", is_constant: () => true },
       },
     });
   }
