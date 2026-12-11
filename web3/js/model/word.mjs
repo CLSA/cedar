@@ -305,7 +305,7 @@ export class CN_view_word extends CN_action_view {
       `,
       input: {
         type: "text",
-        get_default: () => 
+        get_default: () =>
           `The word "${word}" which is used by this test-entry has been marked as invalid.\n` +
           `Please replace this word with another valid word and re-submit.`,
       },
